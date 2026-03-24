@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바이브코딩 교육 — 디캠프</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background: #000; color: #fff;
+  min-height: 100vh;
+}
+
+/* Glow */
+.glow {
+  position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, rgba(232,87,42,0.15) 0%, rgba(244,132,95,0.05) 40%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.container {
+  position: relative; z-index: 1;
+  max-width: 580px; margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+/* Hero */
+.badge {
+  display: inline-block; padding: 6px 14px;
+  background: rgba(232,87,42,0.15); border: 1px solid rgba(232,87,42,0.3);
+  border-radius: 20px; font-size: 13px; color: #E8572A;
+  font-weight: 600; letter-spacing: 0.5px; margin-bottom: 20px;
+}
+h1 {
+  font-size: 42px; font-weight: 800; line-height: 1.2;
+  margin-bottom: 16px; letter-spacing: -1px;
+}
+h1 span { color: #E8572A; }
+.subtitle {
+  font-size: 18px; color: #888; line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* Info cards */
+.info-row {
+  display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap;
+}
+.info-card {
+  flex: 1; min-width: 120px;
+  background: #111; border: 1px solid #222; border-radius: 12px;
+  padding: 16px 18px;
+}
+.info-card .label {
+  font-size: 11px; color: #666; text-transform: uppercase;
+  letter-spacing: 1px; font-weight: 600; margin-bottom: 6px;
+}
+.info-card .value {
+  font-size: 15px; font-weight: 600; color: #fff;
+}
+
+/* Divider */
+.divider {
+  height: 1px; background: #222; margin: 40px 0;
+}
+
+/* About */
+.about h2 {
+  font-size: 20px; font-weight: 700; margin-bottom: 16px; color: #fff;
+}
+.about p {
+  font-size: 15px; color: #999; line-height: 1.8; margin-bottom: 12px;
+}
+.about ul {
+  list-style: none; padding: 0; margin-bottom: 0;
+}
+.about li {
+  font-size: 14px; color: #aaa; padding: 6px 0;
+  padding-left: 20px; position: relative;
+}
+.about li::before {
+  content: '→'; position: absolute; left: 0; color: #E8572A;
+}
+
+/* Form */
+.form-section h2 {
+  font-size: 20px; font-weight: 700; margin-bottom: 24px;
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: #888; margin-bottom: 6px; letter-spacing: 0.3px;
+}
+.field label .req { color: #E8572A; }
+.field input, .field textarea, .field select {
+  width: 100%; padding: 12px 14px;
+  background: #111; border: 1px solid #222; border-radius: 8px;
+  color: #fff; font-size: 15px; font-family: inherit;
+  outline: none; transition: border-color 0.2s;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: #E8572A;
+}
+.field textarea { resize: vertical; min-height: 80px; }
+.field select { appearance: none; cursor: pointer; }
+
+/* Radio */
+.radio-group {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.radio-group label {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; background: #111; border: 1px solid #222;
+  border-radius: 8px; cursor: pointer; font-size: 14px;
+  color: #ccc; transition: all 0.2s; font-weight: 400;
+}
+.radio-group input[type="radio"] { display: none; }
+.radio-group input[type="radio"]:checked + span {
+  color: #E8572A;
+}
+.radio-group label:has(input:checked) {
+  border-color: #E8572A; background: rgba(232,87,42,0.08);
+}
+.dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid #444; display: inline-block; flex-shrink: 0;
+  transition: all 0.2s;
+}
+input[type="radio"]:checked ~ .dot {
+  border-color: #E8572A; background: #E8572A;
+  box-shadow: inset 0 0 0 3px #000;
+}
+
+/* Submit */
+.submit-btn {
+  width: 100%; padding: 14px;
+  background: #E8572A; color: #fff; border: none;
+  border-radius: 10px; font-size: 16px; font-weight: 700;
+  font-family: inherit; cursor: pointer;
+  transition: opacity 0.2s; margin-top: 8px;
+}
+.submit-btn:hover { opacity: 0.9; }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Success */
+.success {
+  display: none; text-align: center; padding: 60px 0;
+}
+.success .check {
+  width: 64px; height: 64px; margin: 0 auto 24px;
+  background: rgba(232,87,42,0.15); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+}
+.success h2 { font-size: 24px; margin-bottom: 12px; }
+.success p { color: #888; font-size: 15px; }
+
+/* Footer */
+.footer {
+  text-align: center; padding-top: 40px;
+  font-size: 12px; color: #444;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 40px 18px 60px; }
+  h1 { font-size: 32px; }
+  .info-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+  <!-- Hero -->
+  <div class="badge">d·camp batch</div>
+  <h1><span>바이브코딩</span> 교육</h1>
+  <p class="subtitle">AI와 함께하는 새로운 개발 경험.<br>코딩을 몰라도, 아이디어만 있으면 됩니다.</p>
+
+  <div class="info-row">
+    <div class="info-card">
+      <div class="label">일시</div>
+      <div class="value">3월 24일 (화)</div>
+    </div>
+    <div class="info-card">
+      <div class="label">장소</div>
+      <div class="value">디캠프</div>
+    </div>
+    <div class="info-card">
+      <div class="label">대상</div>
+      <div class="value">누구나</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <div class="about">
+    <h2>이런 분들을 위한 교육입니다</h2>
+    <ul>
+      <li>AI로 뭔가 만들어보고 싶지만 코딩을 모르는 분</li>
+      <li>바이브코딩이 뭔지 궁금한 분</li>
+      <li>프롬프트만으로 웹사이트, 앱, 도구를 만들어보고 싶은 분</li>
+      <li>개발자인데 AI 도구로 생산성을 높이고 싶은 분</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Form -->
+  <div class="form-section" id="formSection">
+    <h2>참가 신청</h2>
+    <form id="signupForm">
+      <div class="field">
+        <label>이름 <span class="req">*</span></label>
+        <input type="text" name="name" required placeholder="홍길동">
+      </div>
+      <div class="field">
+        <label>이메일 <span class="req">*</span></label>
+        <input type="email" name="email" required placeholder="example@email.com">
+      </div>
+      <div class="field">
+        <label>연락처 <span class="req">*</span></label>
+        <input type="tel" name="phone" required placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label>소속</label>
+        <input type="text" name="org" placeholder="회사 또는 학교 (선택)">
+      </div>
+      <div class="field">
+        <label>AI/코딩 경험 수준</label>
+        <div class="radio-group">
+          <label><input type="radio" name="experience" value="없음" checked><span>없음</span><span class="dot"></span></label>
+          <label><input type="radio" name="experience" value="조금"><span>조금</span><span class="dot"></span></label>
+          <label><input type="radio" name="experience" value="많이"><span>많이</span><span class="dot"></span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>기대하는 점</label>
+        <textarea name="expectation" placeholder="이 교육에서 얻고 싶은 것이 있다면 자유롭게 적어주세요 (선택)"></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">신청하기</button>
+    </form>
+  </div>
+
+  <!-- Success -->
+  <div class="success" id="successMsg">
+    <div class="check">✓</div>
+    <h2>신청 완료!</h2>
+    <p>교육 안내를 이메일로 보내드리겠습니다.</p>
+  </div>
+
+  <div class="footer">© 2026 d·camp</div>
+</div>
+
+<script>
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '제출 중...';
+
+  const form = e.target;
+  const data = {
+    name: form.name.value,
+    email: form.email.value,
+    phone: form.phone.value,
+    org: form.org.value,
+    experience: form.experience.value,
+    expectation: form.expectation.value,
+  };
+
+  try {
+    const res = await fetch('https://cyan-thinkcentre-m710q.tail573ea7.ts.net:8443/api/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (res.ok) {
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    } else {
+      throw new Error('Server error');
+    }
+  } catch (err) {
+    alert('제출에 실패했습니다. 다시 시도해주세요.');
+    btn.disabled = false;
+    btn.textContent = '신청하기';
+  }
+});
+</script>
+
+</body>
+</html>
